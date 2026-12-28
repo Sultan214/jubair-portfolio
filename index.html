@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="Jubair Rafique Sultan — Network & Security Engineer based in Dhaka, Bangladesh. Cisco, MikroTik, FortiGate, SOC monitoring with Splunk and Wazuh." />
+<link rel="icon" href="data:," />
+<title>Jubair Rafique Sultan — Network &amp; Security Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0f16; --bg2:#0d141f; --panel:#101a28; --panel2:#0e1622;
+    --line:#1e2c40; --line2:#2a3d57;
+    --text:#eaf1f9; --muted:#a3b4c8; --faint:#7488a1;
+    --cyan:#38c8e8; --cyan-dim:#12303d; --green:#34d399; --amber:#f5b84c;
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:16.5px; line-height:1.65;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--cyan);color:#06202b}
+  a{color:var(--cyan)}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+  h1,h2,h3{font-family:"Sora",sans-serif;line-height:1.15;margin:0}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+
+  /* ---------- nav ---------- */
+  nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(10,15,22,.88);backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-in{display:flex;align-items:center;gap:6px;min-height:56px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
+  .nav-links{display:flex;gap:2px;flex-wrap:wrap;margin-left:auto}
+  .nav-links a{
+    color:var(--muted);text-decoration:none;font-weight:600;font-size:.92rem;
+    padding:9px 12px;border-radius:9px;min-height:38px;display:inline-flex;align-items:center;
+  }
+  .nav-links a:hover{color:var(--text);background:var(--panel)}
+  .nav-links a.active{color:var(--cyan)}
+  .avail{
+    display:inline-flex;align-items:center;gap:8px;font-size:.85rem;font-weight:700;
+    color:var(--green);border:1px solid #1d4034;background:#0c1f1a;
+    padding:7px 13px;border-radius:999px;min-height:36px;
+  }
+  .avail i{width:8px;height:8px;border-radius:50%;background:var(--green);flex:none;
+    box-shadow:0 0 0 0 rgba(52,211,153,.55);animation:pulse 2.4s infinite}
+  @keyframes pulse{70%{box-shadow:0 0 0 8px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;overflow:hidden;
+    background:
+      linear-gradient(rgba(56,200,232,.045) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(56,200,232,.045) 1px,transparent 1px),
+      radial-gradient(760px 420px at 82% -10%,rgba(56,200,232,.13),transparent 65%),
+      var(--bg2);
+    background-size:44px 44px,44px 44px,auto,auto;
+    border-bottom:1px solid var(--line);
+  }
+  .hero-in{display:grid;grid-template-columns:1.12fr .88fr;gap:48px;padding:72px 0 60px;align-items:center}
+  .role-tag{
+    display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:.82rem;letter-spacing:.04em;
+    color:var(--cyan);border:1px solid var(--cyan-dim);background:rgba(18,48,61,.5);
+    padding:6px 12px;border-radius:8px;margin-bottom:22px;
+  }
+  h1{font-size:clamp(2.5rem,6vw,4rem);font-weight:800;letter-spacing:-.02em}
+  h1 .thin{display:block;color:var(--muted);font-weight:600;font-size:.52em;letter-spacing:0;margin-top:10px}
+  .hero p.lede{color:var(--muted);font-size:1.12rem;max-width:34em;margin:24px 0 8px}
+  .hero p.lede strong{color:var(--text)}
+  .loc{color:var(--faint);font-weight:600;font-size:.95rem;margin:0 0 30px}
+  .loc b{color:var(--muted)}
+  .cta{display:flex;gap:12px;flex-wrap:wrap}
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:12px 22px;
+    border-radius:12px;font-weight:800;font-size:.98rem;text-decoration:none;cursor:pointer;
+    border:1px solid transparent;font-family:inherit;transition:transform .15s,background .15s,border-color .15s;
+  }
+  .btn svg{width:18px;height:18px;flex:none}
+  .btn-primary{background:var(--cyan);color:#05222d}
+  .btn-primary:hover{background:#5ad4ef}
+  .btn-ghost{background:transparent;color:var(--text);border-color:var(--line2)}
+  .btn-ghost:hover{border-color:var(--cyan);color:var(--cyan)}
+  .btn:active{transform:translateY(1px)}
+
+  /* topology panel */
+  .topo{
+    background:linear-gradient(180deg,var(--panel),var(--panel2));
+    border:1px solid var(--line);border-radius:20px;padding:20px 20px 16px;
+    box-shadow:0 24px 60px rgba(0,0,0,.45);
+  }
+  .topo-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
+  .topo-head .t{font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.12em;color:var(--faint);text-transform:uppercase}
+  .topo-head .live{font-family:"IBM Plex Mono",monospace;font-size:.78rem;color:var(--green);display:inline-flex;gap:7px;align-items:center}
+  .topo-head .live i{width:7px;height:7px;border-radius:50%;background:var(--green)}
+  .topo svg{width:100%;height:auto;display:block}
+  .node{cursor:pointer}
+  .node circle.core{fill:#132234;stroke:var(--line2);stroke-width:1.5;transition:stroke .15s,fill .15s}
+  .node text{fill:var(--muted);font-family:"IBM Plex Mono",monospace;font-size:10.5px;text-anchor:middle;pointer-events:none}
+  .node .glyph{fill:var(--cyan);font-size:15px;font-family:"Sora",sans-serif;font-weight:700}
+  .node:hover circle.core,.node.sel circle.core{stroke:var(--cyan);fill:#15304a}
+  .node.sel text{fill:var(--text)}
+  .link{stroke:#24405c;stroke-width:1.5;stroke-dasharray:4 4}
+  .packet{fill:var(--cyan)}
+  .topo-note{
+    border-top:1px solid var(--line);margin-top:8px;padding-top:13px;min-height:64px;
+    color:var(--muted);font-size:.94rem;
+  }
+  .topo-note b{color:var(--text)}
+  .topo-hint{color:var(--faint);font-size:.8rem;font-family:"IBM Plex Mono",monospace}
+
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+  .stat{padding:26px 22px 30px;border-left:1px solid var(--line)}
+  .stat:first-child{border-left:none;padding-left:0}
+  .stat .n{font-family:"Sora",sans-serif;font-size:2rem;font-weight:800;color:var(--text);line-height:1}
+  .stat .n em{font-style:normal;color:var(--cyan)}
+  .stat .d{color:var(--faint);font-size:.88rem;font-weight:600;margin-top:7px;line-height:1.45}
+
+  /* ---------- sections ---------- */
+  section{padding:76px 0 8px}
+  .sec-head{display:flex;align-items:baseline;gap:16px;margin-bottom:34px;flex-wrap:wrap}
+  .sec-head .no{font-family:"IBM Plex Mono",monospace;color:var(--cyan);font-size:.9rem}
+  .sec-head h2{font-size:clamp(1.7rem,3.6vw,2.3rem);font-weight:700;letter-spacing:-.01em}
+  .sec-head .rule{flex:1;height:1px;background:var(--line);min-width:40px;align-self:center}
+
+  .about-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:44px}
+  .about-grid p{color:var(--muted);margin:0 0 18px;font-size:1.05rem}
+  .about-grid p strong{color:var(--text)}
+  .facts{background:var(--panel2);border:1px solid var(--line);border-radius:var(--radius);padding:8px 22px;height:fit-content}
+  .facts div{display:flex;justify-content:space-between;gap:18px;padding:14px 0;border-bottom:1px solid var(--line)}
+  .facts div:last-child{border-bottom:none}
+  .facts dt{color:var(--faint);font-weight:700;font-size:.85rem;text-transform:uppercase;letter-spacing:.07em;padding-top:2px}
+  .facts dd{margin:0;text-align:right;font-weight:700;color:var(--text);font-size:.96rem}
+  .facts dd span{display:block;color:var(--muted);font-weight:600;font-size:.88rem}
+
+  /* timeline */
+  .tl{position:relative;margin-left:8px;padding-left:34px}
+  .tl::before{content:"";position:absolute;left:6px;top:10px;bottom:10px;width:2px;
+    background:linear-gradient(180deg,var(--cyan),var(--line) 55%)}
+  .job{position:relative;padding:0 0 40px}
+  .job:last-child{padding-bottom:6px}
+  .job::before{content:"";position:absolute;left:-34px;top:7px;width:14px;height:14px;border-radius:50%;
+    background:var(--bg);border:3px solid var(--line2)}
+  .job.now::before{border-color:var(--green);background:#0c1f1a}
+  .job .when{font-family:"IBM Plex Mono",monospace;font-size:.84rem;color:var(--cyan);letter-spacing:.03em}
+  .job.now .when{color:var(--green)}
+  .job h3{font-size:1.32rem;font-weight:700;margin:5px 0 2px}
+  .job .org{color:var(--muted);font-weight:700;margin-bottom:12px}
+  .job ul{margin:0;padding:0;list-style:none;color:var(--muted);max-width:52em}
+  .job li{position:relative;padding-left:20px;margin-bottom:7px}
+  .job li::before{content:"▸";position:absolute;left:0;color:var(--cyan);font-size:.85em;top:2px}
+  .job li strong{color:var(--text)}
+
+  /* skills */
+  .filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:26px}
+  .filters button{
+    min-height:42px;padding:9px 18px;border-radius:999px;cursor:pointer;font-family:inherit;
+    background:transparent;color:var(--muted);border:1px solid var(--line2);font-weight:700;font-size:.92rem;
+    transition:all .15s;
+  }
+  .filters button:hover{color:var(--text);border-color:var(--cyan)}
+  .filters button.on{background:var(--cyan);border-color:var(--cyan);color:#05222d}
+  .skill-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .skill-card{background:var(--panel2);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .skill-card h3{font-size:1.08rem;font-weight:700;display:flex;align-items:center;gap:11px;margin-bottom:6px}
+  .skill-card h3 svg{width:21px;height:21px;color:var(--cyan);flex:none}
+  .skill-card .sub{color:var(--faint);font-size:.9rem;margin:0 0 16px}
+  .tags{display:flex;flex-wrap:wrap;gap:8px}
+  .tags span{
+    font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:var(--muted);
+    border:1px solid var(--line);background:var(--panel);padding:5px 11px;border-radius:8px;
+  }
+  .skill-card.hide{display:none}
+
+  /* certifications */
+  .cert-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .cert-group{background:var(--panel2);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .cert-group .vendor{font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--faint);margin-bottom:16px}
+  .cert{display:flex;gap:13px;align-items:flex-start;padding:11px 0;border-top:1px solid var(--line)}
+  .cert:first-of-type{border-top:none;padding-top:2px}
+  .cert svg{width:20px;height:20px;color:var(--amber);flex:none;margin-top:2px}
+  .cert b{display:block;color:var(--text);font-size:.99rem;line-height:1.4}
+  .cert span{color:var(--faint);font-size:.86rem}
+
+  /* projects */
+  .proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .proj{
+    background:linear-gradient(180deg,var(--panel),var(--panel2));
+    border:1px solid var(--line);border-radius:var(--radius);padding:26px;
+    display:flex;flex-direction:column;transition:border-color .18s,transform .18s;
+  }
+  .proj:hover{border-color:var(--line2);transform:translateY(-3px)}
+  .proj .kind{font-family:"IBM Plex Mono",monospace;font-size:.76rem;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--cyan);margin-bottom:14px}
+  .proj h3{font-size:1.22rem;font-weight:700;margin-bottom:11px}
+  .proj p{color:var(--muted);margin:0 0 20px;font-size:.97rem;flex:1}
+  .proj .tags span{font-size:.75rem}
+
+  /* contact */
+  .contact-box{
+    background:
+      radial-gradient(560px 300px at 88% 0%,rgba(56,200,232,.14),transparent 65%),
+      var(--panel2);
+    border:1px solid var(--line);border-radius:22px;padding:46px;margin-bottom:76px;
+    display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:center;
+  }
+  .contact-box h2{font-size:clamp(1.8rem,4vw,2.5rem);font-weight:800;letter-spacing:-.01em;margin-bottom:14px}
+  .contact-box p{color:var(--muted);margin:0;max-width:30em}
+  .contact-actions{display:flex;flex-direction:column;gap:12px}
+  .contact-actions .btn{justify-content:center;width:100%}
+  .copy-row{display:flex;gap:10px;min-width:0}
+  .copy-row .btn{flex:1 1 auto;width:auto;min-width:0;overflow-wrap:anywhere;text-align:center}
+  #copyBtn{flex:none;padding-left:18px;padding-right:18px}
+  .copied{color:var(--green)!important;border-color:#1d4034!important}
+
+  footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--faint);font-size:.9rem}
+  .foot-in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  footer a{color:var(--muted);text-decoration:none;font-weight:700;padding:6px 2px;display:inline-block}
+  footer a:hover{color:var(--cyan)}
+
+  .reveal{opacity:1}
+
+  @media (max-width:900px){
+    .hero-in{grid-template-columns:1fr;gap:38px;padding:52px 0 44px}
+    .about-grid,.contact-box{grid-template-columns:1fr}
+    .skill-grid,.cert-grid,.proj-grid{grid-template-columns:1fr 1fr}
+    .stats{grid-template-columns:1fr 1fr}
+    .stat{padding:20px 16px 22px}
+    .stat:nth-child(3){border-left:none;padding-left:0}
+    .stat:nth-child(odd){padding-left:0}
+    .contact-box{padding:32px 24px}
+    section{padding-top:58px}
+  }
+  @media (max-width:580px){
+    .skill-grid,.cert-grid,.proj-grid{grid-template-columns:1fr}
+    .nav-links{margin-left:0}
+    .nav-links a{padding:9px 9px;font-size:.88rem}
+    .cta .btn{flex:1;justify-content:center}
+    .facts dd{text-align:right}
+    .copy-row{flex-direction:column}
+    .copy-row .btn{width:100%}
+    .contact-actions .btn{font-size:.92rem;padding-left:14px;padding-right:14px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .reveal{opacity:1;transform:none;transition:none}
+    .avail i{animation:none}
+    .proj{transition:none}
+  }
+</style>
+</head>
+<body>
+
+<nav aria-label="Portfolio sections">
+  <div class="wrap nav-in">
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#certifications">Certifications</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-in">
+      <div>
+        <span class="role-tag">// network &amp; security engineer</span>
+        <h1>Jubair Rafique Sultan
+          <span class="thin">Keeping airline networks connected — and watched.</span>
+        </h1>
+        <p class="lede">Executive Network Engineer at <strong>US-Bangla Airlines</strong>, running Cisco, MikroTik and FortiGate infrastructure across <strong>15+ offices and airport locations</strong>, with SOC monitoring in <strong>Splunk and Wazuh</strong> over 200+ devices.</p>
+        <p class="loc"><b>Dhaka, Bangladesh</b></p>
+        <div class="cta">
+          <a class="btn btn-primary" href="mailto:jubairsultan1999@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+            Email me
+          </a>
+          <a class="btn btn-ghost" href="https://www.linkedin.com/in/jubair-sultan-304037333" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+            LinkedIn
+          </a>
+        </div>
+      </div>
+
+      <div class="topo" aria-label="Interactive diagram of the network environment Jubair works in">
+        <div class="topo-head">
+          <span class="t">Operations map</span>
+          <span class="live"><i></i>MONITORING</span>
+        </div>
+        <svg viewBox="0 0 440 300" role="group" aria-label="Network topology: headquarters connected to offices, airports, SOC and monitoring">
+          <line class="link" x1="220" y1="140" x2="80" y2="62"/>
+          <line class="link" x1="220" y1="140" x2="360" y2="62"/>
+          <line class="link" x1="220" y1="140" x2="80" y2="232"/>
+          <line class="link" x1="220" y1="140" x2="360" y2="232"/>
+          <circle class="packet" r="3.5"><animateMotion dur="3.2s" repeatCount="indefinite" path="M80,62 L220,140"/></circle>
+          <circle class="packet" r="3.5"><animateMotion dur="2.7s" repeatCount="indefinite" path="M220,140 L360,62"/></circle>
+          <circle class="packet" r="3.5"><animateMotion dur="3.8s" repeatCount="indefinite" path="M80,232 L220,140"/></circle>
+          <circle class="packet" r="3.5"><animateMotion dur="3s" repeatCount="indefinite" path="M360,232 L220,140"/></circle>
+
+          <g class="node" data-note="<b>Headquarters core</b> — Cisco and MikroTik routing with OSPF, BGP, MPLS and VRRP keeping the core resilient, protected at the edge by FortiGate.">
+            <circle class="core" cx="220" cy="140" r="34"/>
+            <text class="glyph" x="220" y="137">HQ</text>
+            <text x="220" y="154">core network</text>
+          </g>
+          <g class="node" data-note="<b>15+ offices &amp; airport locations</b> — remote sites connected over GRE tunnels protected by IPsec, with VLAN segmentation at every location.">
+            <circle class="core" cx="80" cy="62" r="27"/>
+            <text class="glyph" x="80" y="60">15+</text>
+            <text x="80" y="76">sites</text>
+          </g>
+          <g class="node" data-note="<b>200+ devices monitored</b> — LibreNMS and syslog give one view of health and events across the whole estate, so faults surface before users call.">
+            <circle class="core" cx="360" cy="62" r="27"/>
+            <text class="glyph" x="360" y="60">200+</text>
+            <text x="360" y="76">devices</text>
+          </g>
+          <g class="node" data-note="<b>SOC monitoring</b> — Splunk and Wazuh collect and correlate security events for detection, triage and incident follow-up.">
+            <circle class="core" cx="80" cy="232" r="27"/>
+            <text class="glyph" x="80" y="230">SOC</text>
+            <text x="80" y="246">Splunk · Wazuh</text>
+          </g>
+          <g class="node" data-note="<b>Access control</b> — RADIUS with 802.1X authenticates users and devices before they touch the network, wired and wireless alike.">
+            <circle class="core" cx="360" cy="232" r="27"/>
+            <text class="glyph" x="360" y="230">802.1X</text>
+            <text x="360" y="246">RADIUS</text>
+          </g>
+        </svg>
+        <div class="topo-note" id="topoNote">
+          <b>Headquarters core</b> — Cisco and MikroTik routing with OSPF, BGP, MPLS and VRRP keeping the core resilient, protected at the edge by FortiGate.
+          <div class="topo-hint">tap a node to explore</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="n">200<em>+</em></div><div class="d">devices monitored with LibreNMS &amp; syslog</div></div>
+      <div class="stat"><div class="n">15<em>+</em></div><div class="d">offices &amp; airport locations supported</div></div>
+      <div class="stat"><div class="n">7</div><div class="d">industry certifications — Cisco, MikroTik, Fortinet</div></div>
+      <div class="stat"><div class="n">2</div><div class="d">SIEM platforms in daily SOC use — Splunk &amp; Wazuh</div></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="about" class="reveal">
+    <div class="sec-head"><span class="no">01</span><h2>About</h2><span class="rule"></span></div>
+    <div class="about-grid">
+      <div>
+        <p>I'm a network and security engineer who builds the infrastructure an airline runs on — and then watches it like an adversary might. At <strong>US-Bangla Airlines</strong> I work across routing, firewalls, site-to-site connectivity and security monitoring for offices and airport locations throughout the operation.</p>
+        <p>My path runs from junior network engineering at <strong>Aamra Networks</strong>, through network &amp; IT operations at <strong>ADN Telecom</strong>, to my current executive role. Along the way I've paired classic networking depth — <strong>OSPF, BGP, MPLS, VRRP</strong> — with hands-on SOC work in <strong>Splunk and Wazuh</strong>, because a network you can't see is a network you can't defend.</p>
+        <p>Outside the day job I build the tools I wish existed: a DNS log server with its own dashboard, a NOC dashboard for at-a-glance operations, and a Suricata IDS lab where I study how attacks work so I can stop them faster.</p>
+      </div>
+      <dl class="facts">
+        <div><dt>Current role</dt><dd>Executive Network Engineer<span>US-Bangla Airlines</span></dd></div>
+        <div><dt>Based in</dt><dd>Dhaka, Bangladesh</dd></div>
+        <div><dt>Education</dt><dd>B.Sc, Computer Science &amp; Engineering<span>Port City International University, 2024 · CGPA 3.41/4.00</span></dd></div>
+        <div><dt>Focus</dt><dd>Network engineering<span>SOC monitoring &amp; detection</span></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="experience" class="reveal">
+    <div class="sec-head"><span class="no">02</span><h2>Experience</h2><span class="rule"></span></div>
+    <div class="tl">
+      <article class="job now">
+        <div class="when">Feb 2026 — Present</div>
+        <h3>Executive Network Engineer</h3>
+        <div class="org">US-Bangla Airlines · Dhaka, Bangladesh</div>
+        <ul>
+          <li>Operate and secure network infrastructure across <strong>15+ offices and airport locations</strong> on Cisco, MikroTik and FortiGate platforms.</li>
+          <li>Monitor <strong>200+ devices</strong> through LibreNMS and centralised syslog, turning raw events into early fault detection.</li>
+          <li>Run SOC monitoring with <strong>Splunk and Wazuh</strong> — reviewing alerts, triaging suspicious activity and following incidents through.</li>
+          <li>Maintain resilient routing and site connectivity: <strong>OSPF, BGP, MPLS, VRRP</strong> and GRE over IPsec tunnels.</li>
+          <li>Enforce access control with <strong>VLAN segmentation and RADIUS 802.1X</strong> authentication.</li>
+        </ul>
+      </article>
+      <article class="job">
+        <div class="when">Mar 2025 — Jan 2026</div>
+        <h3>Assistant Engineer, Network &amp; IT Operations</h3>
+        <div class="org">ADN Telecom</div>
+        <ul>
+          <li>Supported day-to-day network and IT operations, troubleshooting connectivity and service issues end to end.</li>
+          <li>Worked across Linux and Windows Server environments — <strong>Active Directory, DNS, DHCP</strong> and Microsoft 365.</li>
+          <li>Built the monitoring and documentation habits that now underpin my NOC and SOC work.</li>
+        </ul>
+      </article>
+      <article class="job">
+        <div class="when">Nov 2024 — Mar 2025</div>
+        <h3>Junior Network Engineer</h3>
+        <div class="org">Aamra Networks</div>
+        <ul>
+          <li>Started in production networking: device configuration, link troubleshooting and customer connectivity support.</li>
+          <li>Learned routing and switching fundamentals on live infrastructure, not just in the lab.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="skills" class="reveal">
+    <div class="sec-head"><span class="no">03</span><h2>Skills</h2><span class="rule"></span></div>
+    <div class="filters" role="group" aria-label="Filter skills by category">
+      <button type="button" class="on" data-filter="all">All skills</button>
+      <button type="button" data-filter="networking">Networking</button>
+      <button type="button" data-filter="security">Security &amp; SOC</button>
+      <button type="button" data-filter="systems">Systems &amp; Monitoring</button>
+    </div>
+    <div class="skill-grid">
+      <div class="skill-card" data-cat="networking">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5 6 16.8M12 7.5l6 9.3M7.5 19h9"/></svg>Routing &amp; Switching</h3>
+        <p class="sub">Designing and running resilient multi-site networks.</p>
+        <div class="tags"><span>Cisco</span><span>MikroTik</span><span>OSPF</span><span>BGP</span><span>MPLS</span><span>VRRP</span><span>VLANs</span><span>GRE over IPsec</span></div>
+      </div>
+      <div class="skill-card" data-cat="security">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3z"/><path d="m9 12 2 2 4-4"/></svg>Firewalls &amp; Access Control</h3>
+        <p class="sub">Keeping the edge closed and the inside segmented.</p>
+        <div class="tags"><span>FortiGate</span><span>RADIUS</span><span>802.1X</span><span>IPsec VPN</span><span>Network segmentation</span></div>
+      </div>
+      <div class="skill-card" data-cat="security">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>SOC &amp; Detection</h3>
+        <p class="sub">Watching the network for what shouldn't be there.</p>
+        <div class="tags"><span>Splunk</span><span>Wazuh</span><span>Suricata IDS</span><span>Alert triage</span><span>Log analysis</span></div>
+      </div>
+      <div class="skill-card" data-cat="systems">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2.5-6 4 12L16 12h5"/></svg>Monitoring &amp; Visibility</h3>
+        <p class="sub">One clear view of health across every site.</p>
+        <div class="tags"><span>LibreNMS</span><span>Syslog</span><span>200+ devices</span><span>DNS logging</span><span>NOC dashboards</span></div>
+      </div>
+      <div class="skill-card" data-cat="systems">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg>Systems &amp; Services</h3>
+        <p class="sub">The platforms users actually log in to.</p>
+        <div class="tags"><span>Linux</span><span>Windows Server</span><span>Active Directory</span><span>DNS</span><span>DHCP</span><span>Microsoft 365</span></div>
+      </div>
+      <div class="skill-card" data-cat="networking">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 4 5.6 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.6-4-9s1.3-6.4 4-9z"/></svg>Multi-Site Operations</h3>
+        <p class="sub">Keeping distant locations feeling local.</p>
+        <div class="tags"><span>15+ locations</span><span>Airport sites</span><span>Site-to-site tunnels</span><span>Remote troubleshooting</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="certifications" class="reveal">
+    <div class="sec-head"><span class="no">04</span><h2>Certifications</h2><span class="rule"></span></div>
+    <div class="cert-grid">
+      <div class="cert-group">
+        <div class="vendor">Cisco</div>
+        <div class="cert">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-2 7 5.5-3 5.5 3-2-7"/></svg>
+          <div><b>CCNA</b><span>Cisco Certified Network Associate</span></div>
+        </div>
+        <div class="cert">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-2 7 5.5-3 5.5 3-2-7"/></svg>
+          <div><b>Cisco CyberOps Associate</b><span>Security operations &amp; monitoring</span></div>
+        </div>
+      </div>
+      <div class="cert-group">
+        <div class="vendor">MikroTik</div>
+        <div class="cert">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-2 7 5.5-3 5.5 3-2-7"/></svg>
+          <div><b>MTCNA</b><span>MikroTik Certified Network Associate</span></div>
+        </div>
+        <div class="cert">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-2 7 5.5-3 5.5 3-2-7"/></svg>
+          <div><b>MTCRE</b><span>MikroTik Certified Routing Engineer</span></div>
+        </div>
+        <div class="cert">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-2 7 5.5-3 5.5 3-2-7"/></svg>
+          <div><b>MTCSE</b><span>MikroTik Certified Security Engineer</span></div>
+        </div>
+      </div>
+      <div class="cert-group">
+        <div class="vendor">Fortinet</div>
+        <div class="cert">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-2 7 5.5-3 5.5 3-2-7"/></svg>
+          <div><b>Fortinet NSE 3</b><span>Network Security Expert — Level 3</span></div>
+        </div>
+        <div class="cert">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-2 7 5.5-3 5.5 3-2-7"/></svg>
+          <div><b>Fortinet FCF</b><span>Fortinet Certified Fundamentals</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="reveal">
+    <div class="sec-head"><span class="no">05</span><h2>Projects &amp; Work Highlights</h2><span class="rule"></span></div>
+    <div class="proj-grid">
+      <article class="proj">
+        <div class="kind">Visibility · Production</div>
+        <h3>DNS Log Server &amp; Dashboard</h3>
+        <p>Built a dedicated DNS log server running beside LibreNMS, with its own dashboard showing which device visited which site and when — turning invisible DNS traffic into an auditable record for troubleshooting and security review.</p>
+        <div class="tags"><span>DNS</span><span>Linux</span><span>LibreNMS</span><span>Log analysis</span></div>
+      </article>
+      <article class="proj">
+        <div class="kind">Operations · Production</div>
+        <h3>USBA NOC Dashboard</h3>
+        <p>Designed a purpose-built network operations dashboard for US-Bangla Airlines, surfacing location and device status at a glance so the team can spot a failing site in seconds instead of digging through raw monitoring screens.</p>
+        <div class="tags"><span>NOC</span><span>LibreNMS</span><span>Multi-site</span><span>Dashboards</span></div>
+      </article>
+      <article class="proj">
+        <div class="kind">Security · Lab</div>
+        <h3>Suricata IDS Lab</h3>
+        <p>A hands-on intrusion-detection lab running Suricata, where I generate attack traffic — from ping sweeps to port scans — write and tune detection rules, and study the alerts the way a SOC analyst would triage them.</p>
+        <div class="tags"><span>Suricata</span><span>IDS</span><span>Kali Linux</span><span>Detection rules</span></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="contact" class="reveal">
+    <div class="contact-box">
+      <div>
+        <h2>Let's talk networks.</h2>
+        <p>I'm based in Dhaka, Bangladesh. The fastest way to reach me is email or LinkedIn.</p>
+      </div>
+      <div class="contact-actions">
+        <div class="copy-row">
+          <a class="btn btn-primary" href="mailto:jubairsultan1999@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+            jubairsultan1999@gmail.com
+          </a>
+          <button type="button" class="btn btn-ghost" id="copyBtn" aria-label="Copy email address">Copy</button>
+        </div>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/jubair-sultan-304037333" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+          Connect on LinkedIn
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <span>Jubair Rafique Sultan — Network &amp; Security Engineer, Dhaka, Bangladesh</span>
+    <span>
+      <a href="mailto:jubairsultan1999@gmail.com">Email</a> ·
+      <a href="https://www.linkedin.com/in/jubair-sultan-304037333" target="_blank" rel="noopener">LinkedIn</a>
+    </span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* topology nodes */
+  var note = document.getElementById('topoNote');
+  var nodes = document.querySelectorAll('.node');
+  nodes.forEach(function(n, i){
+    if(i === 0) n.classList.add('sel');
+    n.setAttribute('tabindex','0');
+    n.setAttribute('role','button');
+    function pick(){
+      nodes.forEach(function(x){ x.classList.remove('sel'); });
+      n.classList.add('sel');
+      note.innerHTML = n.getAttribute('data-note') + '<div class="topo-hint">tap a node to explore</div>';
+    }
+    n.addEventListener('click', pick);
+    n.addEventListener('keydown', function(e){
+      if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); pick(); }
+    });
+  });
+
+  /* skill filter */
+  var btns = document.querySelectorAll('.filters button');
+  var cards = document.querySelectorAll('.skill-card');
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      btns.forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on');
+      var f = b.getAttribute('data-filter');
+      cards.forEach(function(c){
+        c.classList.toggle('hide', f !== 'all' && c.getAttribute('data-cat') !== f);
+      });
+    });
+  });
+
+  /* copy email */
+  var copyBtn = document.getElementById('copyBtn');
+  copyBtn.addEventListener('click', function(){
+    var email = 'jubairsultan1999@gmail.com';
+    function done(){
+      copyBtn.textContent = 'Copied ✓';
+      copyBtn.classList.add('copied');
+      setTimeout(function(){
+        copyBtn.textContent = 'Copy';
+        copyBtn.classList.remove('copied');
+      }, 2200);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(email).then(done).catch(function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = email; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch(e){}
+      document.body.removeChild(ta);
+    }
+  });
+
+  /* scrollspy */
+  var links = document.querySelectorAll('.nav-links a');
+  var map = {};
+  links.forEach(function(a){ map[a.getAttribute('href').slice(1)] = a; });
+  if('IntersectionObserver' in window){
+    var spy = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          links.forEach(function(a){ a.classList.remove('active'); });
+          if(map[en.target.id]) map[en.target.id].classList.add('active');
+        }
+      });
+    }, {rootMargin:'-38% 0px -55% 0px'});
+    ['about','experience','skills','certifications','projects','contact'].forEach(function(id){
+      var el = document.getElementById(id);
+      if(el) spy.observe(el);
+    });
+
+    var rev = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add('in'); rev.unobserve(en.target); }
+      });
+    }, {threshold:.06});
+    document.querySelectorAll('.reveal').forEach(function(el){ rev.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+  }
+})();
+</script>
+</body>
+</html>
